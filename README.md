@@ -1,5 +1,7 @@
 # Waycast — weather-aware truck routing
 
+[Live application](https://waycast-spotter.vercel.app) · [GitHub repository](https://github.com/mohit-kota/waycast-spotter) · [CI checks](https://github.com/mohit-kota/waycast-spotter/actions)
+
 A React + Django implementation of the Spotter full-stack assessment. Compare up to three real truck routes using forecast weather at each checkpoint's arrival time, load-specific risk rules, and a 48-hour corridor weather layer.
 
 ## Run locally
@@ -89,7 +91,7 @@ npm --prefix frontend run test:e2e
 
 Backend tests cover every weather boundary, exact load thresholds, worst-condition selection, real route geometry/timing, mileage conservation, distance-weighted scoring, ranking order, blocked/unknown routes, unit conversion, invalid input and upstream failures. Browser tests use recorded live provider responses to avoid consuming public API quotas on repeated runs. They cover planning, selecting alternatives, inspecting checkpoints, slider updates without refetching, keyboard dialog dismissal, input validation, errors and mobile overflow.
 
-Verified locally: **68 backend tests**, **six desktop/mobile browser tests** against both Vite and the production Docker app, Python lint/format checks, TypeScript and the production build. The container also passes SPA, health, JavaScript/CSS content type and missing-asset checks.
+Verified locally: **69 backend tests**, **six desktop/mobile browser tests** against both Vite and the production Docker app, Python lint/format checks, TypeScript and the production build. The container also passes SPA, health, JavaScript/CSS content type and missing-asset checks.
 
 For a **real network integration check**, start Django, then run:
 
@@ -120,7 +122,7 @@ Open http://127.0.0.1:8001. To run browser checks against this production build,
 
 Set `ALLOWED_HOSTS` to the deployment hostname and `SECRET_KEY` to a generated value; `DEBUG` defaults to off. A `VALHALLA_URL` environment variable can point to a dedicated service. For multiple processes/instances, move caching and rate budgets to shared storage before scaling.
 
-The public source repository is [mohit-kota/waycast-spotter](https://github.com/mohit-kota/waycast-spotter). Vercel builds the React frontend and runs Django, serving static assets through its CDN. `vercel.json` defines the build and function duration; a separate deployment secret signs one-hour corridor snapshots. Set `SECRET_KEY` on Vercel before deploying; its standard deployment hostname variables populate Django's allowed hosts. GitHub Actions runs backend checks and a production frontend build on pushes and pull requests. The walkthrough outline is in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
+The public source repository is [mohit-kota/waycast-spotter](https://github.com/mohit-kota/waycast-spotter). The hosted app is [waycast-spotter.vercel.app](https://waycast-spotter.vercel.app). Vercel builds the React frontend and runs Django, serving static assets through its CDN. Pushes to `main` automatically deploy to production. `vercel.json` defines the build and function duration; a separate deployment secret signs one-hour corridor snapshots. Set `SECRET_KEY` on Vercel before deploying; its standard deployment hostname variables populate Django's allowed hosts. GitHub Actions runs backend checks and a production frontend build on pushes and pull requests. The walkthrough outline is in [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md).
 
 ## Provider limits and scope
 

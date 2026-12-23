@@ -196,3 +196,25 @@ def test_corridor_token_rejects_invalid_snapshot(
         plan_id = str(uuid.uuid4())
     response = client.get("/api/heatmap/" + plan_id, {"token": token})
     assert response.status_code == 410
+
+
+def test_wsgi_entrypoint_starts_from_repository_root():
+    import os
+    import subprocess
+    import sys
+
+    root = Path(__file__).resolve().parents[1]
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-c",
+            "from backend.config.wsgi import application; "
+            "from django.test import Client; "
+            "assert Client().get('/api/health').status_code == 200",
+        ],
+        cwd=root,
+        env={**os.environ, "PYTHONPATH": ""},
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
