@@ -1,0 +1,14 @@
+.venv
+node_modules
+frontend/node_modules
+frontend/dist
+frontend/test-results
+frontend/playwright-report
+staticfiles
+output
+.env*
+tests
+.pytest_cache
+.ruff_cache
+**/__pycache__
+**/*.tsbuildinfo
